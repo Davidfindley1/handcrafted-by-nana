@@ -1,0 +1,220 @@
+{
+ "cats": {
+  "trays-boards": "Trays and Boards",
+  "tables": "Tables",
+  "shelves-wall": "Shelves and Wall",
+  "holiday": "Holiday",
+  "refinishing": "Refinishing and Restoration",
+  "garden": "Garden",
+  "shop": "Made by hand"
+ },
+ "photos": [
+  {
+   "slug": "walnut-tray-ottoman",
+   "cat": "trays-boards",
+   "caption": "Live-edge walnut serving tray with black handles",
+   "w": 1600,
+   "h": 1200,
+   "tw": 640,
+   "th": 480
+  },
+  {
+   "slug": "walnut-tray-flowers",
+   "cat": "trays-boards",
+   "caption": "Walnut serving tray styled with fresh flowers on a butcher block table",
+   "w": 1600,
+   "h": 1200,
+   "tw": 640,
+   "th": 480
+  },
+  {
+   "slug": "butcher-block-board",
+   "cat": "trays-boards",
+   "caption": "Butcher block board on the kitchen counter",
+   "w": 943,
+   "h": 1600,
+   "tw": 377,
+   "th": 640
+  },
+  {
+   "slug": "end-table-candles",
+   "cat": "tables",
+   "caption": "Live-edge end table with a black steel cube base",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "end-table-chairs",
+   "cat": "tables",
+   "caption": "Live-edge end table with a black steel base between two leather chairs",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "c-table",
+   "cat": "tables",
+   "caption": "Walnut C-table (sofa table) with a black steel base",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "coffee-table",
+   "cat": "tables",
+   "caption": "Live-edge coffee table on black hairpin legs",
+   "w": 1600,
+   "h": 1200,
+   "tw": 640,
+   "th": 480
+  },
+  {
+   "slug": "console-table",
+   "cat": "tables",
+   "caption": "Live-edge console table on black hairpin legs",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "floating-shelves",
+   "cat": "shelves-wall",
+   "caption": "Floating shelves with black brackets",
+   "w": 632,
+   "h": 784,
+   "tw": 516,
+   "th": 640
+  },
+  {
+   "slug": "tree-candy-tray",
+   "cat": "holiday",
+   "caption": "Wooden Christmas tree candy tray",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "treat-tray",
+   "cat": "holiday",
+   "caption": "Holiday treat tray on a butcher block counter",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "lighted-centerpiece",
+   "cat": "holiday",
+   "caption": "Lighted centerpiece board on a dark-stained dining table",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "dining-set-dark",
+   "cat": "refinishing",
+   "caption": "Dining table and chairs refinished in a deep dark stain",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "table-top-stain",
+   "cat": "refinishing",
+   "caption": "Oak table top taking on its dark stain",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "oak-table-before",
+   "cat": "refinishing",
+   "caption": "Oak table top before refinishing",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "pedestal-base",
+   "cat": "refinishing",
+   "caption": "Pedestal table base stripped and ready for a new finish",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "painted-cabinet",
+   "cat": "refinishing",
+   "caption": "Painted cabinet build",
+   "w": 943,
+   "h": 1600,
+   "tw": 377,
+   "th": 640
+  },
+  {
+   "slug": "raised-garden-beds",
+   "cat": "garden",
+   "caption": "Raised garden beds with corrugated steel sides",
+   "w": 721,
+   "h": 1600,
+   "tw": 288,
+   "th": 640
+  },
+  {
+   "slug": "shop-glue-up",
+   "cat": "shop",
+   "caption": "Gluing up a board top on the workbench",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "shop-butcher-block",
+   "cat": "shop",
+   "caption": "Butcher block under clamps in the shop",
+   "w": 1600,
+   "h": 1200,
+   "tw": 640,
+   "th": 480
+  },
+  {
+   "slug": "shop-walnut-tray",
+   "cat": "shop",
+   "caption": "Walnut serving tray taking shape in the shop",
+   "w": 1600,
+   "h": 1200,
+   "tw": 640,
+   "th": 480
+  },
+  {
+   "slug": "shop-cabinet",
+   "cat": "shop",
+   "caption": "Cabinet frame clamped up in the shop",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "shop-side-table",
+   "cat": "shop",
+   "caption": "Side table frame and top coming together",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  }
+ ]
+}
