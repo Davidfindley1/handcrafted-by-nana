@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://davidfindley1.github.io/handcrafted-by-nana/sitemap.xml
