@@ -202,3 +202,29 @@ body.lightbox-open{overflow:hidden}
 .not-found{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.2rem;gap:.8rem}
 .not-found p{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* As featured on Ana White — text only, no logo */
+.feature-bar{background:var(--paper);border-bottom:1px solid var(--line);text-align:center;padding:.65rem 1rem}
+.feature-bar .ana-link,.ana-link{color:var(--honey-deep);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;text-decoration:none}
+.ana-link{letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+p .ana-link{letter-spacing:.04em;font-size:inherit;text-transform:none}
+.ana-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+.feature-runner{display:grid;gap:2rem;align-items:center}
+@media(min-width:860px){.feature-runner{grid-template-columns:1fr 1fr;gap:3.2rem;align-items:start}.feature-main img{aspect-ratio:1/1;object-position:50% 20%}}
+.feature-runner-photos{display:grid;gap:.7rem}
+.feature-runner-photos button{padding:0;border:0;background:transparent;cursor:zoom-in;display:block;width:100%;border-radius:var(--radius);overflow:hidden}
+.feature-main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:var(--radius)}
+.feature-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.feature-thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius)}
+.feature-runner-copy h2{margin-bottom:.8rem}
+.feature-runner-copy p+p{margin-top:.8rem}
+.feature-runner blockquote{margin:1.2rem 0;padding:.2rem 0 .2rem 1.15rem;border-left:3px solid var(--honey);font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--walnut)}
+.feature-runner blockquote p{margin:0}
+.feature-runner blockquote footer{font-family:var(--sans);font-style:normal;font-size:.9rem;color:var(--muted);margin-top:.55rem}
+
+.idea-card{display:grid;gap:1.6rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:0 8px 24px rgba(59,36,22,.08)}
+@media(min-width:800px){.idea-card{grid-template-columns:.9fr 1.1fr;gap:2rem;padding:1.8rem}}
+.idea-photo img{width:100%;border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover}
+.idea-card h2{margin:.3rem 0 .7rem}
+.idea-card p+p{margin-top:.8rem}

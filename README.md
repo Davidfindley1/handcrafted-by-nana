@@ -8,6 +8,8 @@ Static site (GitHub Pages) for **Hand-Crafted by Nana**, handmade wood home deco
 ## Pages
 Home, Gallery (lightbox), Custom Orders (with FAQ schema), About, Contact, and a noindex 404.
 
+Nana Laura's lighted floating table runner is featured on Ana White: https://www.ana-white.com/community-projects/lighted-floating-table-runner-372de3a8
+
 ## Rebuilding
 ```
 python3 scripts/photos.py   # process photos from /workspace/nana-site-photos into assets/img (WebP, EXIF stripped)

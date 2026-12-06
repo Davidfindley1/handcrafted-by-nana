@@ -13,6 +13,11 @@ EXCLUDED on purpose (not in this list):
   faabfa5e  children painting (kids' faces)
   480db7c2, ae8016e8, b8f2b9b3  collages with padding / low-res panels (only a shelf crop from 480db7c2 is used)
   exact md5 duplicates and near-duplicates of the pieces below
+  262d358c  darker near-duplicate of d5a93e6d from Nana Laura's Ana White post
+
+  runner-styled and runner-lit are Nana Laura's own photos from her Ana White
+  community post (https://www.ana-white.com/community-projects/lighted-floating-table-runner-372de3a8).
+  Do not pull Ana White plan/beauty shots from the plans/ media path.
 """
 import json, os, sys
 from pathlib import Path
@@ -44,8 +49,10 @@ P = [
  ("console-table", "b19e0af6", None, "tables", "Live-edge console table on black hairpin legs"),
  ("floating-shelves", "480db7c2", (1380, 716, 2012, 1500), "shelves-wall", "Floating shelves with black brackets"),
  ("tree-candy-tray", "01fd6c04", None, "holiday", "Wooden Christmas tree candy tray"),
- ("treat-tray", "b31adaa1", None, "holiday", "Holiday treat tray on a butcher block counter"),
- ("lighted-centerpiece", "8f61d468", None, "holiday", "Lighted centerpiece board on a dark-stained dining table"),
+ ("lighted-centerpiece", "8f61d468", None, "holiday", "Lighted floating table runner on a dark-stained dining table"),
+ ("runner-styled", "ead1968e", None, "holiday", "Lighted floating table runner, styled with flowers and trees"),
+ ("runner-lit", "d5a93e6d", None, "holiday", "Lighted floating table runner with the lights on"),
+ ("treat-tray", "b31adaa1", None, "holiday", "The same pine runner used as a charcuterie and treat board"),
  ("dining-set-dark", "07a1b8ec", None, "refinishing", "Dining table and chairs refinished in a deep dark stain"),
  ("table-top-stain", "49502a8f", None, "refinishing", "Oak table top taking on its dark stain"),
  ("oak-table-before", "01584647", None, "refinishing", "Oak table top before refinishing"),

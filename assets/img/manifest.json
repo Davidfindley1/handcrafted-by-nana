@@ -100,18 +100,36 @@
    "th": 640
   },
   {
-   "slug": "treat-tray",
+   "slug": "lighted-centerpiece",
    "cat": "holiday",
-   "caption": "Holiday treat tray on a butcher block counter",
+   "caption": "Lighted floating table runner on a dark-stained dining table",
    "w": 1200,
    "h": 1600,
    "tw": 480,
    "th": 640
   },
   {
-   "slug": "lighted-centerpiece",
+   "slug": "runner-styled",
    "cat": "holiday",
-   "caption": "Lighted centerpiece board on a dark-stained dining table",
+   "caption": "Lighted floating table runner, styled with flowers and trees",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "runner-lit",
+   "cat": "holiday",
+   "caption": "Lighted floating table runner with the lights on",
+   "w": 1200,
+   "h": 1600,
+   "tw": 480,
+   "th": 640
+  },
+  {
+   "slug": "treat-tray",
+   "cat": "holiday",
+   "caption": "The same pine runner used as a charcuterie and treat board",
    "w": 1200,
    "h": 1600,
    "tw": 480,

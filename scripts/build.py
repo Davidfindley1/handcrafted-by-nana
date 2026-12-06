@@ -16,6 +16,8 @@ NAME = "Hand-Crafted by Nana"
 PHONE_DISPLAY = "574.551.5560"
 TEL = "tel:+15745515560"
 SMS = "sms:+15745515560"
+ANA_URL = "https://www.ana-white.com/community-projects/lighted-floating-table-runner-372de3a8"
+ANA_QUOTE = "I used 1x pine. Finished with butcher block oil so we could use it as a charcuterie board too! Such an easy build!"
 LASTMOD = datetime.date.today().isoformat()
 OG = SITE_URL + "assets/og-image.jpg"
 
@@ -53,6 +55,7 @@ def schema_business():
         "logo": SITE_URL + "assets/logo/nana-icon-512.png",
         "description": "Handmade wood home decor and furniture by Nana Laura: live-edge tables, serving trays, floating shelves, butcher block boards and holiday pieces, plus custom orders and furniture refinishing.",
         "slogan": "Hand Crafted by Nana Laura",
+        "sameAs": [ANA_URL],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
                        ["Custom handmade wood home decor", "Live-edge tables and trays", "Floating shelves", "Furniture refinishing"]],
         "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "name": "Nana Laura",
@@ -161,6 +164,49 @@ def cta_band(title="Custom orders welcome", text="Have a piece in mind? Call or 
   </div>
 </section>'''
 
+
+def ana_link(text="As featured on Ana White"):
+    return f'<a class="ana-link" href="{ANA_URL}" target="_blank" rel="noopener noreferrer">{text} <span aria-hidden="true">↗</span></a>'
+
+def featured_badge():
+    return (
+        '<aside class="feature-bar">'
+        f'<div class="wrap">{ana_link()}</div>'
+        '</aside>\n'
+    )
+
+def runner_feature():
+    def lb(slug, extra=""):
+        cap = e(PH[slug]["caption"])
+        return (
+            f'<button type="button" class="js-lightbox {extra}" data-full="assets/img/{slug}-1600.webp" '
+            f'data-alt="{cap}" data-caption="{cap}" aria-label="Enlarge photo: {cap}">'
+            f'{img(slug, sizes="(min-width:900px) 40vw, 90vw")}</button>'
+        )
+    quote = e(ANA_QUOTE)
+    return f"""<section class="section section-paper" id="table-runner">
+  <div class="wrap feature-runner">
+    <div class="feature-runner-photos">
+      {lb("runner-styled", "feature-main")}
+      <div class="feature-thumbs">
+        {lb("lighted-centerpiece")}
+        {lb("treat-tray")}
+      </div>
+    </div>
+    <div class="feature-runner-copy">
+      <p class="eyebrow">As featured on Ana White</p>
+      <h2>Lighted floating table runner</h2>
+      <p>Nana Laura built this lighted table runner from 1x pine and finished it with butcher block oil, so it can also be used as a charcuterie board.</p>
+      <blockquote>
+        <p>{quote}</p>
+        <footer>&mdash; Nana Laura</footer>
+      </blockquote>
+      <p>{ana_link("See her project on Ana White")}</p>
+      <p class="small">Built from Ana White&rsquo;s free Lighted Floating Table Runner Riser plan.</p>
+    </div>
+  </div>
+</section>"""
+
 def write(name, content):
     (ROOT / name).write_text(content)
 
@@ -169,7 +215,7 @@ FEATURED = ["walnut-tray-ottoman", "end-table-candles", "console-table", "tree-c
 TILES = [("trays-boards", "walnut-tray-flowers", "Trays and Boards", "Live-edge walnut trays, butcher block boards"),
          ("tables", "coffee-table", "Tables", "End tables, console, coffee and C-tables"),
          ("shelves-wall", "floating-shelves", "Shelves and Wall", "Floating shelves with black brackets"),
-         ("holiday", "tree-candy-tray", "Holiday", "Christmas tree candy trays and centerpieces"),
+         ("holiday", "runner-styled", "Holiday", "Lighted table runner, candy trays and centerpieces"),
          ("refinishing", "dining-set-dark", "Refinishing", "Oak dining sets brought back in a dark stain"),
          ("garden", "raised-garden-beds", "Garden", "Raised garden beds")]
 
@@ -179,6 +225,7 @@ def home():
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE_URL}
     h = head(t, d, "", [schema_business(), site])
     h += header("index.html")
+    h += featured_badge()
     feats = "".join(f'''<a class="card" href="gallery.html#{PH[s]["cat"]}">{img(s)}<span class="card-cap">{e(PH[s]["caption"])}</span></a>''' for s in FEATURED)
     tiles = "".join(f'''<a class="tile" href="gallery.html#{c}">{img(s, sizes="(min-width:900px) 33vw, 50vw")}<span class="tile-label"><strong>{n}</strong><small>{sub}</small></span></a>''' for c, s, n, sub in TILES)
     shop = "".join(f'<figure>{img(s, sizes="(min-width:900px) 30vw, 50vw")}<figcaption>{e(PH[s]["caption"])}</figcaption></figure>' for s in ["shop-walnut-tray", "shop-butcher-block", "shop-glue-up"])
@@ -212,8 +259,8 @@ def home():
     <div class="story-photo">{img("end-table-chairs", sizes="(min-width:900px) 40vw, 90vw")}</div>
   </div>
 </section>
-
-<section class="section section-paper">
+{runner_feature()}
+<section class="section">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Featured pieces</p><h2>A few favorites</h2></div>
     <div class="cards">{feats}</div>
@@ -255,8 +302,11 @@ def gallery():
     for c in order:
         items = [p for p in man["photos"] if p["cat"] == c]
         btns = "".join(f'''<button type="button" class="g-item js-lightbox" data-full="assets/img/{p["slug"]}-1600.webp" data-alt="{e(p["caption"])}" data-caption="{e(p["caption"])}" aria-label="Enlarge photo: {e(p["caption"])}"><img src="assets/img/{p["slug"]}-640.webp" width="{p["tw"]}" height="{p["th"]}" alt="{e(p["caption"])}" loading="lazy" decoding="async"></button>''' for p in items)
-        intro = {"shop": "<p class=\"sub\">Work in progress from the shop. Every piece starts here.</p>",
-                 "shelves-wall": "<p class=\"sub\">Call or text to ask about more shelf and wall pieces.</p>"}.get(c, "")
+        intro = {
+            "shop": "<p class=\"sub\">Work in progress from the shop. Every piece starts here.</p>",
+            "shelves-wall": "<p class=\"sub\">Call or text to ask about more shelf and wall pieces.</p>",
+            "holiday": f'<p class="sub">Including Nana Laura&rsquo;s lighted floating table runner, built from 1x pine and finished with butcher block oil so it can also be used as a charcuterie board. {ana_link()}.</p>',
+        }.get(c, "")
         secs += f'''<section class="section g-section" id="{c}"><div class="wrap"><h2>{CATS[c]}</h2>{intro}<div class="g-grid">{btns}</div></div></section>\n'''
     h += f'''<main id="main">
 <section class="page-hero"><div class="wrap narrow"><p class="eyebrow">Gallery</p><h1>Handmade pieces</h1>
@@ -272,7 +322,7 @@ def gallery():
 # ------------------------------------------------------------------ CUSTOM ORDERS
 FAQ = [
  ("How do I place a custom order?", "Call or text Nana Laura at 574.551.5560 with your idea and the size you need. A photo of the space or of a piece you like helps. She confirms the design, the wood and the price, then builds it."),
- ("What can Nana Laura make?", "Live-edge walnut serving trays, end tables with black steel bases, hairpin-leg console and coffee tables, C-tables, floating shelves with black brackets, butcher block boards, wooden Christmas tree candy trays, lighted centerpiece boards, raised garden beds and painted cabinets. She also refinishes dining tables and chairs, such as oak to a dark stain."),
+ ("What can Nana Laura make?", "Live-edge walnut serving trays, end tables with black steel bases, hairpin-leg console and coffee tables, C-tables, floating shelves with black brackets, butcher block boards, wooden Christmas tree candy trays, a lighted floating table runner that can also be used as a charcuterie board, raised garden beds and painted cabinets. She also refinishes dining tables and chairs, such as oak to a dark stain."),
  ("Can you build to my size?", "Yes. Custom sizes and designs are welcome. Tell her the size you need when you call or text."),
  ("How much does a piece cost?", "Price depends on the design, size and wood, so there is no set price list. Nana Laura confirms the price with you before she builds anything."),
  ("Is there an online order form?", "Not yet. For now, calling or texting is the way to order. An online request form is planned."),
@@ -312,13 +362,27 @@ def custom():
         <li>Console, coffee and C-tables on black steel or hairpin legs</li>
         <li>Floating shelves with black brackets</li>
         <li>Butcher block boards</li>
-        <li>Christmas tree candy trays and lighted centerpiece boards</li>
+        <li>Christmas tree candy trays</li>
+        <li>A lighted floating table runner, finished so it can also be used as a charcuterie board</li>
         <li>Raised garden beds and painted cabinets</li>
         <li>Dining table and chair refinishing, such as oak to a dark stain</li>
       </ul>
       <p>Don&rsquo;t see it? Ask. Custom sizes and designs are welcome.</p>
     </div>
     <div class="story-photo">{img("coffee-table", sizes="(min-width:900px) 40vw, 90vw")}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap idea-card">
+    <div class="idea-photo">{img("runner-styled", sizes="(min-width:800px) 40vw, 90vw")}</div>
+    <div>
+      <p class="eyebrow">An idea to start from</p>
+      <h2>Lighted floating table runner</h2>
+      <p>A 1x pine runner with a warm glow underneath, finished with butcher block oil so it can also be used as a charcuterie board. Tell Nana Laura the length that fits your table.</p>
+      <p>{ana_link("See Nana Laura&rsquo;s project on Ana White")}</p>
+      {call_buttons()}
+    </div>
   </div>
 </section>
 
@@ -364,7 +428,7 @@ def custom():
 def about():
     t = "About Nana Laura | Handmade Wood Home Decor | Hand-Crafted by Nana"
     d = "Meet Nana Laura, the maker behind Hand-Crafted by Nana: handmade wood home decor and furniture, finished with her Hand Crafted by Nana Laura burn mark."
-    h = head(t, d, "about.html", [schema_business(), crumbs("About", "about.html")]) + header("about.html")
+    h = head(t, d, "about.html", [schema_business(), crumbs("About", "about.html")]) + header("about.html") + featured_badge()
     h += f'''<main id="main">
 <section class="page-hero"><div class="wrap narrow"><p class="eyebrow">About</p><h1>Meet <span class="script">Nana Laura</span></h1></div></section>
 <section class="section">
@@ -373,6 +437,7 @@ def about():
       <p class="lead">Nana Laura makes wood home decor and furniture by hand.</p>
       <p>Her pieces include live-edge walnut serving trays, end tables with black steel bases, hairpin-leg console and coffee tables, floating shelves, butcher block boards and wooden Christmas tree candy trays. She also refinishes dining tables and chairs, and builds painted cabinets and raised garden beds.</p>
       <p>Each piece is finished with a burn mark that reads &ldquo;Hand Crafted by Nana Laura,&rdquo; so you know who made it.</p>
+      <p>Her lighted floating table runner, built from 1x pine and finished with butcher block oil so it can also be used as a charcuterie board, was {ana_link("featured on Ana White")}.</p>
       <p>Custom orders are welcome. Call or text, tell her what you have in mind, and she will talk through the design, the wood and the price with you before she starts building.</p>
       {call_buttons()}
     </div>
